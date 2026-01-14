@@ -1,0 +1,61 @@
+<app-head-bar></app-head-bar>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white text-center py-4">
+          <h3 class="mb-0">
+            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+          </h3>
+        </div>
+        <div class="card-body p-4">
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="login" class="form-label fw-bold">
+                <i class="fas fa-user me-2"></i>Login
+              </label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="login" 
+                formControlName="login" 
+                required
+                placeholder="Enter your login">
+              <div *ngIf="loginForm.get('login')?.invalid && loginForm.get('login')?.touched" class="text-danger small mt-1">
+                <i class="fas fa-exclamation-circle me-1"></i>Login is required
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label fw-bold">
+                <i class="fas fa-lock me-2"></i>Password
+              </label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password" 
+                formControlName="password" 
+                required
+                placeholder="Enter your password">
+              <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="text-danger small mt-1">
+                <i class="fas fa-exclamation-circle me-1"></i>Password is required
+              </div>
+            </div>
+            <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+              <i class="fas fa-exclamation-triangle me-2"></i>{{ errorMessage }}
+              <button type="button" class="btn-close" (click)="errorMessage = ''" aria-label="Close"></button>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2" [disabled]="!loginForm.valid">
+              <i class="fas fa-sign-in-alt me-2"></i>Sign In
+            </button>
+          </form>
+          <div class="mt-4 text-center">
+            <small class="text-muted">
+              <i class="fas fa-info-circle me-1"></i>
+              Test credentials: <strong>admin/admin123</strong> or <strong>user/user123</strong>
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

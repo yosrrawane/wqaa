@@ -1,0 +1,72 @@
+<app-head-bar></app-head-bar>
+<div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5); z-index: 1050;">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">
+          <i class="fas fa-plus-circle me-2"></i>Add New Todo
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form #todoForm="ngForm" (ngSubmit)="onSubmit(todoForm)">
+          <div class="mb-3">
+            <label for="name" class="form-label fw-bold">
+              <i class="fas fa-tag me-2"></i>Name
+            </label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="name" 
+              name="name" 
+              [(ngModel)]="todo.name" 
+              required
+              placeholder="Enter todo name">
+            <div *ngIf="submitted && todoForm.controls['name']?.invalid" class="text-danger small mt-1">
+              <i class="fas fa-exclamation-circle me-1"></i>Name is required
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="description" class="form-label fw-bold">
+              <i class="fas fa-align-left me-2"></i>Description
+            </label>
+            <textarea 
+              class="form-control" 
+              id="description" 
+              name="description" 
+              [(ngModel)]="todo.description" 
+              required
+              rows="4"
+              placeholder="Enter todo description"></textarea>
+            <div *ngIf="submitted && todoForm.controls['description']?.invalid" class="text-danger small mt-1">
+              <i class="fas fa-exclamation-circle me-1"></i>Description is required
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="end_date" class="form-label fw-bold">
+              <i class="fas fa-calendar-alt me-2"></i>End Date
+            </label>
+            <input 
+              type="datetime-local" 
+              class="form-control" 
+              id="end_date" 
+              name="end_date" 
+              [(ngModel)]="todo.end_date" 
+              required>
+            <div *ngIf="submitted && todoForm.controls['end_date']?.invalid" class="text-danger small mt-1">
+              <i class="fas fa-exclamation-circle me-1"></i>End date is required
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="closeModal()">
+              <i class="fas fa-times me-2"></i>Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" [disabled]="!todoForm.valid">
+              <i class="fas fa-save me-2"></i>Add Todo
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

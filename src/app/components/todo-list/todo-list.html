@@ -1,0 +1,90 @@
+<app-head-bar></app-head-bar>
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0"><i class="fas fa-tasks me-2"></i>Todo List</h2>
+    <button class="btn btn-primary" (click)="navigateToNew()">
+      <i class="fas fa-plus me-2"></i>Add New Todo
+    </button>
+  </div>
+  
+  <div *ngIf="todos.length === 0" class="alert alert-info text-center">
+    <i class="fas fa-info-circle me-2"></i>
+    No todos found. Click "Add New Todo" to create your first todo!
+  </div>
+
+  <div *ngIf="todos.length > 0" class="row">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="table-dark">
+                <tr>
+                  <th>Name</th>
+                  <th>Description</th>
+                  <th>Creation Date</th>
+                  <th>End Date</th>
+                  <th class="text-center">Status</th>
+                  <th class="text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let todo of todos" appTodo [style.border]="todo | todo" class="align-middle">
+                  <td><strong>{{ todo.name }}</strong></td>
+                  <td>{{ todo.description }}</td>
+                  <td>{{ formatDate(todo.creation_date) }}</td>
+                  <td>
+                    <span [class.text-danger]="isOverdue(todo.end_date)" [class.fw-bold]="isOverdue(todo.end_date)">
+                      {{ formatDate(todo.end_date) }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <span *ngIf="todo.done" class="badge bg-success">
+                      <i class="fas fa-check me-1"></i>Done
+                    </span>
+                    <span *ngIf="!todo.done" class="badge bg-warning text-dark">
+                      <i class="fas fa-clock me-1"></i>Pending
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <button class="btn btn-sm btn-info me-1" (click)="showDetail(todo)" title="View Details">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn btn-sm btn-warning me-1" (click)="updateTodo(todo)" title="Edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-danger" (click)="deleteTodo(todo)" title="Delete">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div *ngIf="showDetailModal && selectedTodo" class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5); z-index: 1050;">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">
+          <i class="fas fa-info-circle me-2"></i>Todo Details
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeDetailModal()" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <app-todo-detail [todo]="selectedTodo" (todoUpdated)="onTodoUpdated()"></app-todo-detail>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeDetailModal()">
+          <i class="fas fa-times me-2"></i>Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

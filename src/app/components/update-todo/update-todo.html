@@ -1,0 +1,78 @@
+<app-head-bar></app-head-bar>
+<div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5); z-index: 1050;">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header bg-warning text-dark">
+        <h5 class="modal-title">
+          <i class="fas fa-edit me-2"></i>Update Todo
+        </h5>
+        <button type="button" class="btn-close" (click)="closeModal()" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form *ngIf="todo" (ngSubmit)="onSubmit()" #updateForm="ngForm">
+          <div class="mb-3">
+            <label for="name" class="form-label fw-bold">
+              <i class="fas fa-tag me-2"></i>Name
+            </label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="name" 
+              name="name" 
+              [(ngModel)]="todoForm.name" 
+              required>
+          </div>
+          <div class="mb-3">
+            <label for="description" class="form-label fw-bold">
+              <i class="fas fa-align-left me-2"></i>Description
+            </label>
+            <textarea 
+              class="form-control" 
+              id="description" 
+              name="description" 
+              [(ngModel)]="todoForm.description" 
+              required
+              rows="4"></textarea>
+          </div>
+          <div class="mb-3">
+            <label for="end_date" class="form-label fw-bold">
+              <i class="fas fa-calendar-alt me-2"></i>End Date
+            </label>
+            <input 
+              type="datetime-local" 
+              class="form-control" 
+              id="end_date" 
+              name="end_date" 
+              [(ngModel)]="todoForm.end_date" 
+              required>
+          </div>
+          <div class="mb-3 form-check form-switch">
+            <input 
+              type="checkbox" 
+              class="form-check-input" 
+              id="done" 
+              name="done" 
+              [(ngModel)]="todoForm.done"
+              style="width: 3rem; height: 1.5rem;">
+            <label class="form-check-label fw-bold" for="done">
+              <i class="fas fa-check-circle me-2"></i>Mark as Done
+            </label>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="closeModal()">
+              <i class="fas fa-times me-2"></i>Cancel
+            </button>
+            <button type="submit" class="btn btn-warning">
+              <i class="fas fa-save me-2"></i>Update Todo
+            </button>
+          </div>
+        </form>
+        <div *ngIf="!todo" class="text-center">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
